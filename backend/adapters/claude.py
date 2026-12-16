@@ -16,6 +16,7 @@ class ClaudeAdapter(BaseLLMAdapter):
         max_tokens: int = 1024,
         temperature: float = 0.7,
         api_key: str | None = None,
+        system_prompt: str | None = None,
     ) -> CompletionResult:
 
         context_window = self.CONTEXT_WINDOWS.get(model, 100000)
@@ -24,7 +25,10 @@ class ClaudeAdapter(BaseLLMAdapter):
             start = time.perf_counter()
             response = await litellm.acompletion(
                 model=model,
-                messages=[{"role": "user", "content": prompt}],
+                messages=[
+                    *([{"role": "system", "content": system_prompt}] if system_prompt else []),
+                    {"role": "user", "content": prompt},
+                ],
                 max_tokens=max_tokens,
                 temperature=temperature,
                 api_key=api_key or None,

@@ -208,7 +208,7 @@ curl -X POST https://llm-eval-platform-yfn0.onrender.com/runs/1/score \
 
 ## Roadmap
 
-- [ ] Playground UI — run prompts directly from the browser
+- [x] Playground UI — run prompts directly from the browser
 - [ ] A/B comparison view — same prompt, two models side by side
 - [ ] Server-side encrypted key vault + user auth (MAN-44)
 - [ ] Retry logging surfaced in run detail UI

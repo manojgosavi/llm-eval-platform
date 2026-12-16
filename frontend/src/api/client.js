@@ -41,7 +41,7 @@ export const getRunById = (id) =>
     api.get(`/runs/${id}`).then((r) => r.data)
 
 export const createRun = (payload) =>
-    api.post('/runs', payload).then((r) => r.data)
+    api.post('/run', payload).then((r) => r.data)
 
 export const scoreRun = (id, payload) =>
     api.post(`/runs/${id}/score`, payload).then((r) => r.data)

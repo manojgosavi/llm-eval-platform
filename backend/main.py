@@ -157,6 +157,7 @@ async def run(
             max_tokens=request.max_tokens,
             temperature=request.temperature,
             api_key=api_key,
+            system_prompt=request.system_prompt,
         )
     except ValueError as e:
         raise HTTPException(status_code=401, detail=str(e))

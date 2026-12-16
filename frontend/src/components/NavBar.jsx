@@ -3,6 +3,7 @@
 import { Link, useLocation } from 'react-router-dom'
 
 const links = [
+  { to: '/playground', label: 'Playground' },
   { to: '/',     label: 'Dashboard' },
   { to: '/runs', label: 'Run History' },
   { to: '/settings', label: 'Settings' },

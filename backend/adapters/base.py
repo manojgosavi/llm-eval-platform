@@ -45,6 +45,7 @@ class BaseLLMAdapter(ABC):
         max_tokens: int = 1024,
         temperature: float = 0.7,
         api_key: str | None = None,
+        system_prompt: str | None = None,
     ) -> CompletionResult:
         """
         Send a prompt to the LLM and return the structured result
@@ -60,6 +61,7 @@ class BaseLLMAdapter(ABC):
                     max_tokens=max_tokens,
                     temperature=temperature,
                     api_key=api_key,
+                    system_prompt=system_prompt,
                 )
             except self.RETRYABLE_EXCEPTIONS as e:
                 last_exception = e
@@ -87,6 +89,7 @@ class BaseLLMAdapter(ABC):
         max_tokens: int = 1024,
         temperature: float = 0.7,
         api_key: str | None = None,
+        system_prompt: str | None = None,
     ) -> CompletionResult:
         """
         Send a prompt to the LLM and return the structured result
